@@ -1,0 +1,20 @@
+{
+  "name": "aurora-lab",
+  "version": "16.0.0",
+  "private": true,
+  "description": "Aurora Lab science learning platform with class- and subject-wise quizzes and interactive science workbench for Classes 8-10",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "three": "^0.180.0"
+  }
+}

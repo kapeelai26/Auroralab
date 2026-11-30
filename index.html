@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10152d" />
+  <title>Aurora Lab — Science, made magical</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <section id="authGate" class="auth-gate" aria-label="Sign in to Aurora Lab">
+    <div class="auth-card"><div class="entry-logo"><span class="entry-symbol">✦</span><span>AURORA <b>LAB</b></span></div>
+      <p class="entry-kicker">YOUR SCIENCE UNIVERSE</p><h1>Welcome, explorer.</h1><p class="auth-subtitle">Sign in to save your learning journey.</p>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-mode="student">Student</button><button type="button" class="auth-tab" data-auth-mode="admin">Admin</button></div>
+      <form id="authForm"><label>EMAIL<input id="authEmail" type="email" required autocomplete="username" placeholder="you@example.com"></label><label>PASSWORD<input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label><label id="authNameWrap">DISPLAY NAME<input id="authName" type="text" maxlength="40" placeholder="Your name"></label><button class="btn btn-primary full" id="authSubmit" type="submit">Continue as student →</button></form>
+      <button id="authSwitch" class="text-btn auth-switch" type="button">New student? Create an account</button><p id="authMessage" class="auth-message" aria-live="polite">Student accounts are for learning progress. Admin access is restricted to configured project administrators.</p>
+      <button id="demoContinue" class="text-btn demo-continue" type="button">Continue in local demo mode</button>
+    </div><div class="auth-stars" aria-hidden="true">✦　·　✧　　✦　·　✧</div>
+  </section>
+  <section id="entryScreen" class="entry-screen" aria-label="Aurora Lab welcome">
+    <div class="entry-stars" aria-hidden="true"></div><div class="entry-orbit entry-orbit-one"></div><div class="entry-orbit entry-orbit-two"></div>
+    <div class="entry-content"><div class="entry-logo"><span class="entry-symbol">✦</span><span>AURORA <b>LAB</b></span></div>
+      <p class="entry-kicker">A UNIVERSE OF DISCOVERY</p><h1>Science comes alive.</h1><p class="entry-subtitle">Explore. Experiment. Understand.</p>
+      <button id="enterAurora" class="btn btn-primary entry-button">Enter the laboratory <span>→</span></button>
+      <small>Interactive science learning · Classes 8–10</small>
+    </div><div class="entry-visual" aria-hidden="true"><div class="entry-planet"></div><div class="entry-flask"><i></i></div><div class="entry-electron e1"></div><div class="entry-electron e2"></div></div>
+  </section>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">✦</span><span>AURORA <b>LAB</b></span></a>
+    <nav class="nav-links">
+      <button data-view="learn" class="nav-link">Explore lessons</button>
+      <button data-view="curriculum" class="nav-link">Curriculum map</button>
+      <button data-view="lab" class="nav-link">Virtual lab</button>
+      <button data-view="quiz" class="nav-link">Quiz zone</button>
+      <button data-view="tutor" class="nav-link">AI tutor</button>
+    </nav>
+    <div class="top-actions"><span class="streak">🔥 <b id="streakCount">0</b> day streak</span><button class="avatar" id="profileBtn" title="Profile">S</button><button class="btn btn-glass signout-btn" id="signOutBtn" type="button">Sign out</button></div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view active">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> YOUR PERSONAL SCIENCE UNIVERSE</div>
+          <h1>Big discoveries.<br><span class="gradient-text">Tiny steps.</span></h1>
+          <p class="hero-lead">Explore science, run experiments and level up your knowledge — one fun discovery at a time.</p>
+          <div class="hero-actions"><button class="btn btn-primary" data-view="learn">Start exploring <span>→</span></button><button class="btn btn-glass" data-view="lab">Enter the lab ✦</button></div><button class="text-btn" data-view="curriculum">📚 View the full curriculum map →</button>
+          <div class="hero-proof"><div class="proof-avatars"><i>🧑‍🚀</i><i>🧑‍🔬</i><i>👩‍🚀</i></div><span>Curiosity looks good on you.</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="planet">🪐</div><div class="floating flask">⚗️</div><div class="floating atom">⚛️</div><div class="floating star">✦</div>
+          <button class="hero-card volcano-launch" id="homeVolcanoLaunch" type="button"><span class="mini-label">TODAY'S MISSION · INTERACTIVE</span><b>🌋 Make a mini volcano</b><small>Mix virtual vinegar + baking soda and watch CO₂ fizz</small><span class="mission-progress"><i></i></span><strong>START ERUPTION →</strong></button>
+        </div>
+      </div>
+      <div class="wrap welcome-strip"><div><span class="eyebrow">READY WHEN YOU ARE</span><h2>What would you like to discover?</h2></div><div class="grade-picker"><label for="gradeSelect">YOUR CLASS</label><select id="gradeSelect"><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></div></div>
+      <div class="wrap feature-grid">
+        <button class="feature-card feature-purple" data-view="learn"><span class="feature-icon">🎬</span><span class="feature-kicker">LEARN</span><b>Animated lessons</b><small>Visual stories that make tricky topics click.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card feature-blue" data-view="lab"><span class="feature-icon">🧪</span><span class="feature-kicker">EXPERIMENT</span><b>Virtual science lab</b><small>Try experiments safely, right on your screen.</small><span class="card-arrow">↗</span></button>
+        <button class="feature-card feature-orange" data-view="quiz"><span class="feature-icon">🎮</span><span class="feature-kicker">PLAY</span><b>Quiz & game zone</b><small>Earn points and learn from every mistake.</small><span class="card-arrow">↗</span></button>
+      </div>
+      <div class="wrap bottom-banner"><div><span class="eyebrow">YOUR SCIENCE SIDEKICK</span><h2>Questions are the beginning<br>of every great discovery.</h2><p>Meet your Experiment Coach whenever you get stuck.</p></div><div class="coach-orb">🤖<span>✦</span></div><button class="btn btn-light" data-view="tutor">Meet your coach →</button></div>
+    </section>
+
+    <section id="learnView" class="view wrap">
+      <div class="page-heading"><div><span class="eyebrow">THE KNOWLEDGE GALAXY</span><h1>Choose a lesson<span class="gradient-text">.</span></h1><p>Follow a clear Class → Subject → Chapter path, then watch a scene-by-scene animated explanation.</p></div><button class="btn btn-glass" data-view="curriculum">📚 Curriculum map</button></div>
+      <div class="course-nav-panel">
+        <div class="course-nav-top"><div><span class="eyebrow">YOUR LEARNING PATH</span><h2>Find your chapter</h2><p>Choose a class and science area to see the chapter themes with lessons currently available.</p></div><span id="courseSummary" class="course-summary">Loading your learning library…</span></div>
+        <div class="course-filters">
+          <label>CLASS<select id="lessonGrade"><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="all">All classes</option></select></label>
+          <label>SUBJECT AREA<select id="lessonTopic"><option value="all">All science areas</option><option value="Biology">Biology</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Earth &amp; Environment">Earth &amp; Environment</option></select></label>
+          <label>CHAPTER<select id="lessonChapter"><option value="all">All available chapters</option></select></label>
+          <label class="course-search">SEARCH<input id="lessonSearch" type="search" placeholder="Search a chapter or concept…" aria-label="Search lessons"></label>
+        </div>
+        <div class="chapter-shelf-heading"><b>CHAPTERS WITH LESSONS</b><span>Tap a chapter to filter the lesson cards</span></div>
+        <div id="chapterShelf" class="chapter-shelf" aria-live="polite"></div>
+        <p class="curriculum-note" id="curriculumNote">This is a growing learning library, not a claim that every chapter in every NCERT/CBSE edition is complete.</p>
+      </div>
+      <div id="lessonGrid" class="lesson-grid"></div>
+    </section>
+
+    <section id="curriculumView" class="view wrap">
+      <button class="back-link" data-view="learn">← Back to lessons</button>
+      <div class="page-heading"><div><span class="eyebrow">YOUR SCIENCE ROADMAP</span><h1>Curriculum <span class="gradient-text">coverage.</span></h1><p>See every chapter or learning strand, what Aurora Lab already teaches, and what is still being built.</p></div><span class="lab-badge">📚 CLASSES 8–10</span></div>
+      <div class="curriculum-dashboard">
+        <div class="curriculum-controls"><label>CLASS<select id="coverageGrade"><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label><label class="coverage-search-label">SEARCH CURRICULUM<input id="coverageSearch" type="search" placeholder="Search chapters, topics or keywords…" autocomplete="off"></label><button type="button" class="coverage-clear" id="coverageSearchClear">Clear search</button><div class="coverage-legend"><span><i class="status-dot status-partial"></i> In progress</span><span><i class="status-dot status-planned"></i> Coming soon</span><span><i class="status-dot status-complete"></i> Complete</span></div></div>
+        <div class="coverage-summary" id="coverageSummary" aria-live="polite"></div>
+        <div class="coverage-note" id="coverageSource"></div>
+        <div class="coverage-list" id="coverageList"></div>
+      </div>
+    </section>
+
+    <section id="lessonView" class="view wrap">
+      <button class="back-link" data-view="learn">← Back to lessons</button>
+      <div class="lesson-layout"><div class="lesson-main"><div id="lessonMeta" class="eyebrow"></div><h1 id="lessonTitle">Lesson title</h1><p id="lessonIntro" class="lesson-intro"></p>
+        <div class="animation-stage" id="animationStage"><div class="scene-label"><span> AURORA LESSON FILM</span><span id="lessonSceneProgress">SCENE 1</span></div><div id="sceneContent"></div><div class="lesson-voice-caption" id="lessonVoiceCaption">Press play to watch and listen to the explanation.</div><div class="lesson-video-controls"><button id="lessonPlay" class="btn btn-primary" type="button">▶ Play lesson</button><button id="replayScene" class="btn btn-glass" type="button">↻ Replay</button><button id="lessonPause" class="btn btn-glass" type="button">Ⅱ Pause</button><button id="lessonStopVoice" class="btn btn-glass" type="button">■ Stop voice</button><label class="lesson-sound-toggle"><input id="lessonSound" type="checkbox" checked> Voice</label></div><div class="lesson-seek-row"><button id="lessonBack10" class="seek-btn" type="button" title="Back 10 seconds">↶ 10s</button><input id="lessonSeek" type="range" min="0" max="60" value="0" step="1" aria-label="Lesson timeline"><button id="lessonForward10" class="seek-btn" type="button" title="Forward 10 seconds">10s ↷</button><span id="lessonTimeLabel" class="lesson-time-label">0:00 / 1:00</span></div><div class="lesson-timeline"><i id="lessonTimelineFill"></i></div></div>
+        <div class="lesson-explain" id="lessonExplain"></div><div class="quick-check side-card"><span class="eyebrow">QUICK CHECK</span><h3 id="quickCheckQuestion">Think about what you learned.</h3><p id="quickCheckAnswer" class="hidden"></p><button id="showQuickAnswer" class="text-btn">Reveal answer</button></div><div class="lesson-actions"><button class="btn btn-primary" id="lessonQuizBtn">Test what I learned →</button></div>
+      </div><aside class="lesson-side"><div class="side-card"><span class="eyebrow">YOUR LEARNING PATH</span><div class="path-step done"><i>✓</i><span>Explore the idea</span></div><div class="path-step active"><i>2</i><span>Watch the animation</span></div><div class="path-step"><i>3</i><span>Try a quick quiz</span></div><div class="path-step"><i>4</i><span>Earn your star</span></div></div><div class="side-card coach-mini"><div class="coach-face">🤖</div><b>Need a little help?</b><p>Your Experiment Coach can explain it in a different way.</p><button class="text-btn" data-view="tutor">Ask the coach →</button></div></aside></div>
+    </section>
+
+    <section id="labView" class="view wrap">
+      <div class="page-heading"><div><span class="eyebrow">A HANDS-ON DIGITAL LABORATORY</span><h1>Enter the <span class="gradient-text">science lab.</span></h1><p>Choose an experiment, handle virtual equipment, change variables and discover what happens.</p></div><span class="lab-badge">🧤 INTERACTIVE SIMULATIONS</span></div>
+      <div class="lab-filterbar">
+        <label>CLASS <select id="labGrade"><option value="all">All classes</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label>
+        <label>SUBJECT <select id="labSubject"><option value="all">All areas</option><option value="Physics">Physics</option><option value="Electricity">Electricity</option><option value="Chemistry">Chemistry</option><option value="Earth & Environment">Earth & Environment</option></select></label>
+        <input id="labSearch" type="search" placeholder="Find an experiment…" aria-label="Find an experiment">
+      </div>
+      <div class="lab-workspace">
+        <aside class="lab-catalog"><div class="lab-catalog-head"><span class="eyebrow">EXPERIMENT LIBRARY</span><b id="labCount">0 experiments</b></div><div id="labExperimentList" class="lab-experiment-list"></div></aside>
+        <div class="lab-mainbench">
+          <div class="lab-room-header"><div><span class="eyebrow" id="labMeta">SELECT AN EXPERIMENT</span><h2 id="labTitle">Welcome to your virtual lab</h2><p id="labIntro">Choose an experiment from the library to begin.</p></div><div class="lab-room-icon">🧑‍🔬</div></div>
+          <div class="lab-scene-shell"><div class="lab-scene-top"><span>✦ AURORA DIGITAL LAB · SIMULATION</span><span class="lab-status" id="labStatus">● READY</span></div><div id="labScene" class="lab-scene"><div class="lab-scene-welcome"><div>🧪</div><b>Your lab bench is ready</b><span>Select an experiment to set up the equipment.</span></div></div><div class="lab-scene-caption"><b id="labStepTitle">Your experiment will appear here</b><p id="labStepCaption">Follow each step and watch the apparatus respond.</p></div></div>
+          <div class="lab-game-hud"><span>🏆 <b id="labXp">0</b> XP</span><span id="labMission">Mission: complete an experiment</span><span id="labBadge">🎖️ Rookie explorer</span></div><section id="labQuestPanel" class="lab-quest-panel" aria-live="polite"><div class="quest-head"><span>🎮 FIELD MISSION</span><b id="questProgressLabel">Choose an experiment to begin</b></div><div class="quest-progress"><i id="questProgressFill"></i></div><div id="questMissionText" class="quest-mission-text">Every experiment is a mini science adventure. Complete the mission steps, then pass the scientist checkpoint.</div><div id="questTasks" class="quest-task-row"></div><div id="questCheckpoint" class="quest-checkpoint hidden"></div></section><div class="lab-control-deck"><div class="lab-deck-head"><div><span class="eyebrow">YOUR WORKBENCH</span><h3>Equipment & controls</h3></div><div class="lab-deck-actions"><button id="labNarrate" class="btn btn-glass" type="button">🔊 Explain & narrate</button><button id="labStopVoice" class="btn btn-glass" type="button">■ Stop voice</button></div></div><div id="labControls" class="lab-controls-grid"><p class="lab-empty">Select an experiment to load its equipment and controls.</p></div><div class="lab-action-row"><button id="labRun" class="btn btn-primary" type="button" disabled>▶ Run experiment</button><button id="labNextStep" class="btn btn-glass" type="button" disabled>Next step →</button><button id="labReset" class="btn btn-glass" type="button" disabled>↻ Reset bench</button></div></div>
+          <div class="lab-observation-grid"><article class="lab-observation"><span class="eyebrow">OBSERVATION & RESULT</span><h3 id="labResultTitle">Waiting for your experiment</h3><p id="labResult">Your observations and scientific explanation will appear here after you run the simulation.</p></article><article class="lab-observation"><span class="eyebrow">SCIENCE NOTEBOOK</span><h3>Record what you notice</h3><textarea id="labNotebook" rows="3" placeholder="Write your observation, prediction or conclusion…"></textarea><button id="labSaveNote" class="text-btn" type="button">Save observation</button><small id="labSavedNote" aria-live="polite"></small></article></div>
+          <div class="lab-safety-note">⚠️ <b>Learning simulation:</b> Virtual experiments model selected scientific ideas and are not a substitute for supervised practical work. Never handle real chemicals or electrical equipment without a teacher.</div>
+        </div>
+      </div>
+    </section>
+    <section id="quizView" class="view wrap">
+      <div class="page-heading"><div><span class="eyebrow">PLAY • PRACTISE • PROGRESS</span><h1>Quiz <span class="gradient-text">zone.</span></h1><p>Choose a class, lesson or topic and practise what you have learned.</p></div><div class="score-pill">⭐ <b id="scoreCount">0</b> points</div></div>
+      <div class="quiz-course-picker"><label>CLASS<select id="quizGradeSelect"><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></label><label>SUBJECT<select id="quizSubjectSelect"><option value="all">All subjects</option><option value="Biology">Biology</option><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Earth & Environment">Earth &amp; Environment</option></select></label><label>LESSON (OPTIONAL)<select id="quizLessonSelect"><option value="all">All lessons in selected class/subject</option></select></label><button id="startLessonQuiz" class="btn btn-primary" type="button">Start selected quiz →</button><span id="quizFilterNote">Select your class and subject. You can narrow it to a lesson too.</span></div><div class="quiz-layout"><div class="quiz-card"><div class="quiz-top"><span id="quizTopic">SCIENCE MIX</span><span id="questionCount">QUESTION 1 / 5</span></div><div class="quiz-progress"><i id="quizProgress"></i></div><div id="quizContent"><div class="quiz-emoji">🧩</div><h2 id="questionText">Loading question...</h2><div id="answerOptions" class="answer-options"></div><div id="feedback" class="feedback hidden"></div><button id="nextQuestion" class="btn btn-primary full hidden">Next question →</button></div></div>
+        <aside class="coach-panel"><div class="coach-header"><div class="coach-face">🤖</div><div><span class="eyebrow">YOUR LEARNING BUDDY</span><h3>Experiment Coach</h3><span class="online"><i></i> Here to help</span></div></div><div class="coach-message" id="coachMessage">Hi, explorer! 🌟 Choose an answer. If it's not quite right, I'll help you understand the science behind it — no judgement, just discovery!</div><div class="coach-tip"><b>💡 Coach's promise</b><p>We explain the <em>why</em>, not just the right answer.</p></div><button class="text-btn" id="restartQuiz">↻ Start a fresh quiz</button></aside></div>
+    </section>
+
+
+    <section id="tutorView" class="view wrap">
+      <div class="page-heading"><div><span class="eyebrow">OFFLINE • PRIVATE • ALWAYS AVAILABLE</span><h1>Ask the <span class="gradient-text">Experiment Coach.</span></h1><p>Ask Aurora GPT when the secure server is configured, or use the built-in offline science tutor.</p></div><span class="lab-badge">🟢 WORKS OFFLINE</span></div>
+      <div class="tutor-layout">
+        <div class="tutor-chat card-panel">
+          <div class="tutor-chat-head"><div class="coach-face">🤖</div><div><b>Experiment Coach</b><small>Local science knowledge · Classes 8–10</small></div><button id="clearTutor" class="text-btn">Clear chat</button></div>
+          <div id="tutorMessages" class="tutor-messages" aria-live="polite">
+            <div class="chat-bubble coach-bubble"><b>Hi, explorer! 👋</b><br>I'm your offline science tutor. Ask me to explain a topic, solve a numerical step by step, compare two ideas, or give you a practice question. I'll use the lessons stored in this app.</div>
+          </div>
+          <div class="tutor-suggestions"><button class="prompt-chip" data-prompt="Explain photosynthesis in simple words">Explain photosynthesis</button><button class="prompt-chip" data-prompt="What is the difference between distance and displacement?">Distance vs displacement</button><button class="prompt-chip" data-prompt="Explain atoms and their particles">Atoms and particles</button><button class="prompt-chip" data-prompt="Give me a practice question on force">Practice question: force</button></div>
+          <form id="tutorForm" class="tutor-input-row"><input id="tutorInput" type="text" autocomplete="off" placeholder="Ask a science question…" aria-label="Ask the offline science tutor" required><button class="btn btn-primary" type="submit">Send ↑</button></form>
+          <p class="tutor-disclaimer">GPT mode requires the server and a private OPENAI_API_KEY in .env. If unavailable, Aurora falls back to its bundled offline knowledge.</p>
+        </div>
+        <aside class="tutor-side"><div class="side-card"><span class="eyebrow">PERSONALISE YOUR HELP</span><label for="tutorGrade">Your class</label><select id="tutorGrade"><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="all">All classes</option></select><p>I'll keep explanations suitable for the class you choose.</p></div><div class="side-card"><span class="eyebrow">WHAT I CAN HELP WITH</span><ul class="tutor-capabilities"><li>Explain lesson concepts simply</li><li>Give everyday examples and analogies</li><li>Help with basic science numericals</li><li>Ask practice questions with answers</li><li>Explain why a quiz answer is wrong</li></ul></div><div class="side-card"><span class="eyebrow">TRY ASKING</span><p>“Explain it like I'm new to this topic.”</p><p>“Give me an example from daily life.”</p><p>“Test me with 3 questions.”</p></div></aside>
+      </div>
+    </section>
+
+    <section id="profileView" class="view wrap"><div class="page-heading"><div><span class="eyebrow">YOUR DISCOVERY LOG</span><h1>My <span class="gradient-text">progress.</span></h1><p>Every little step counts.</p></div></div><div class="profile-stats"><div class="stat-card"><span>⭐</span><b id="profileScore">0</b><small>Total points</small></div><div class="stat-card"><span>📚</span><b id="profileLessons">0</b><small>Lessons explored</small></div><div class="stat-card"><span>🧩</span><b id="profileQuizzes">0</b><small>Questions attempted</small></div></div><div class="side-card profile-note"><h3>Keep being curious!</h3><p>Your progress is saved on this device. Ask a parent or teacher before sharing personal information online.</p></div></section>
+
+    <section id="adminView" class="view wrap"><div class="page-heading"><div><span class="eyebrow">LAB CONTROL ROOM</span><h1>Admin <span class="gradient-text">dashboard.</span></h1><p>Review local platform status and project content. Production administration requires a server account.</p></div><span class="lab-badge">🔐 ADMIN</span></div><div class="admin-grid"><article class="side-card"><span class="eyebrow">CONTENT STATUS</span><h2 id="adminLessonCount">—</h2><p>Lessons currently bundled</p></article><article class="side-card"><span class="eyebrow">SIMULATION LIBRARY</span><h2 id="adminExperimentCount">—</h2><p>Experiment models registered</p></article><article class="side-card"><span class="eyebrow">CURRICULUM</span><h2>Classes 8–10</h2><p>Selected NCERT/CBSE-aligned topics; not full syllabus coverage.</p></article></div><div class="side-card admin-tools"><h3>Project management tools</h3><p>Use the repository documentation to track new lessons, experiment validation and release notes. Do not store student passwords or private data in the repository.</p><button class="btn btn-glass" id="adminExportProgress" type="button">Export this browser's progress data</button><p id="adminNotice" class="auth-message"></p></div></section>
+  </main>
+  <footer><div class="brand"><span class="brand-mark">✦</span><span>AURORA <b>LAB</b></span></div><span>Made for curious minds · Classes 8–10</span><span>Learn safely. Think boldly.</span></footer>
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js"}}</script>
+  <aside id="nemoAssistant" class="nemo-assistant" aria-label="Nemo website helper">
+    <div class="nemo-card" id="nemoCard" hidden>
+      <div class="nemo-card-head"><b> NEMO · YOUR LAB BUDDY</b><button id="nemoClose" type="button" aria-label="Close Nemo">×</button></div>
+      <p id="nemoMessage" aria-live="polite">Squeak! Need a hand exploring Aurora Lab?</p>
+      <div class="nemo-actions"><button id="nemoSpeak" type="button">🔊 Speak</button><button id="nemoRepeat" type="button">↻ Repeat</button><button id="nemoMute" type="button" aria-pressed="false">🔇 Mute</button></div>
+    </div>
+    <button id="nemoToggle" class="nemo-character" type="button" aria-expanded="false" aria-label="Ask Nemo for help"><span class="nemo-tail">〰</span><span class="nemo-ear left"></span><span class="nemo-ear right"></span><span class="nemo-face"><i class="nemo-eye one"></i><i class="nemo-eye two"></i><b class="nemo-mask"></b><em class="nemo-nose"></em><span class="nemo-mouth">⌣</span></span><span class="nemo-body"><i class="nemo-chest">N</i><i class="nemo-arm"></i></span><span class="nemo-bolt">⚡</span></button>
+    <span class="nemo-name">Nemo</span>
+  </aside>
+
+  <script src="ai/coach.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+  <script src="lab.js"></script>
+  <script type="module" src="three-lab.js"></script>
+  <script src="auth.js"></script>
+  <script src="video-controls.js"></script>
+  <script src="game-layer.js"></script>
+  <script src="lab-quests.js"></script>
+  <script src="nemo.js"></script>
+</body>
+</html>

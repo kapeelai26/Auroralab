@@ -1,0 +1,15 @@
+AURORA LAB - QUICK START
+
+1. Extract the downloaded ZIP.
+2. Open the extracted Aurora_Lab folder.
+3. Double-click START_AURORA_LAB.bat.
+4. Wait for the server message, then open http://localhost:3000 in Chrome.
+5. Keep the black terminal window open while using Aurora Lab.
+
+Alternative (VS Code): Open THIS folder (the one containing package.json and server.js),
+open Terminal, and run:
+  npm install
+  npm start
+
+Requirements: Node.js 18 or newer.
+If Windows shows a SmartScreen prompt, choose More info > Run anyway only if you trust the downloaded project.
